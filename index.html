@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Track My Delivery (Mock) — House-Hasson Hardware</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --header: #0b0f14;
+        --accent: #ff6a00;
+        --accent2: #ff8a3d;
+        --ok: #16a34a;
+        --warn: #f59e0b;
+        --bad: #dc2626;
+        --shadow: 0 10px 26px rgba(10, 20, 40, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      }
+
+      .topbar {
+        background: linear-gradient(180deg, #0b0f14 0%, #0f172a 100%);
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .topbar-row,
+      .topbar-util-row {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .topbar-util {
+        background: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 10px 18px;
+      }
+
+      .topbar-main {
+        padding: 14px 18px;
+        background: radial-gradient(1200px 600px at 70% -20%, rgba(255, 106, 0, 0.22), transparent 62%);
+      }
+
+      .util-left,
+      .util-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .util-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.92);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .util-chip.accent {
+        color: var(--accent);
+      }
+
+      .util-text {
+        font-weight: 900;
+        color: rgba(255, 255, 255, 0.92);
+        white-space: nowrap;
+      }
+
+      .util-muted {
+        color: rgba(255, 255, 255, 0.68);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(255, 255, 255, 0.92);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        user-select: none;
+        font-weight: 1000;
+      }
+
+      .icon-btn.power {
+        border-color: rgba(34, 197, 94, 0.35);
+        color: #22c55e;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        letter-spacing: 0.3px;
+      }
+
+      .logo-mark {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+        user-select: none;
+      }
+
+      .brand-logo {
+        height: 58px;
+        width: auto;
+        display: block;
+      }
+
+      .brand .brand-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .nav {
+        display: flex;
+        gap: 22px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+        font-size: 16px;
+      }
+
+      .nav a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .search input {
+        width: 330px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 2px solid rgba(255, 106, 0, 0.75);
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+        outline: none;
+      }
+
+      .search button {
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: none;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      .filter-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.04);
+        user-select: none;
+      }
+
+      main {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 22px 18px 40px;
+      }
+
+      h1 {
+        margin: 8px 0 0 0;
+        font-size: 44px;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .title-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .privacy {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 14px;
+        user-select: none;
+      }
+
+      .shield {
+        width: 26px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #fff;
+      }
+
+      .banner {
+        display: none;
+        margin: 10px 0 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid #ffd7b8;
+        background: #fff7ef;
+        color: #7a2f00;
+        font-weight: 800;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .identity {
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .k {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 800;
+      }
+
+      .v {
+        font-weight: 900;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .small {
+        font-size: 12px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 360px 1fr 360px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .panel {
+        padding: 14px 16px;
+      }
+
+      .panel h2 {
+        margin: 0 0 10px 0;
+        font-size: 12px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .status-line {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--ok);
+      }
+
+      .status-label {
+        font-weight: 1000;
+        font-size: 18px;
+      }
+
+      .status-value {
+        font-weight: 900;
+        margin-top: 2px;
+      }
+
+      .eta {
+        color: var(--accent);
+        font-weight: 1000;
+        font-size: 18px;
+      }
+
+      .row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .progress {
+        height: 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: #eef2f7;
+        overflow: hidden;
+        margin: 10px 0 14px 0;
+      }
+
+      .progress > div {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+      }
+
+      ol.timeline {
+        margin: 0;
+        padding-left: 18px;
+      }
+
+      ol.timeline li {
+        margin: 8px 0;
+      }
+
+      .map-wrap {
+        padding: 10px;
+      }
+
+      .map {
+        width: 100%;
+        height: 520px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #f8fafc;
+      }
+
+      .map iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .map-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 10px 12px 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: #fff;
+        font-weight: 900;
+        color: #0f172a;
+        text-decoration: none;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .btn.primary {
+        border-color: rgba(255, 106, 0, 0.35);
+        background: #fff6ef;
+      }
+
+      .btn.danger {
+        border-color: rgba(220, 38, 38, 0.25);
+        background: #fff1f2;
+        color: #7f1d1d;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid #ffd7b8;
+        background: #fff6ef;
+        color: #7a2f00;
+        font-weight: 1000;
+        font-size: 12px;
+      }
+
+      .stop-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .stop-card {
+        margin-top: 10px;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+
+      .stops {
+        margin-top: 10px;
+      }
+
+      .stop-item {
+        display: grid;
+        grid-template-columns: 28px 1fr auto;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .num {
+        width: 26px;
+        height: 26px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        display: grid;
+        place-items: center;
+        font-weight: 1000;
+        color: #0f172a;
+      }
+
+      .num.you {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .you-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 1000;
+        font-size: 11px;
+        margin-left: 8px;
+      }
+
+      footer {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .support {
+        padding: 14px 16px;
+      }
+
+      .support .row {
+        align-items: flex-start;
+      }
+
+      .toggles {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @media (max-width: 1140px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .map {
+          height: 420px;
+        }
+        footer {
+          grid-template-columns: 1fr;
+        }
+        .identity {
+          grid-template-columns: 1fr 1fr;
+        }
+        .search input {
+          width: 170px;
+        }
+        .nav {
+          display: none;
+        }
+        .topbar-util {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="topbar">
+      <div class="topbar-util">
+        <div class="topbar-util-row">
+          <div class="util-left">
+            <a class="util-chip accent" href="#" onclick="return false;">Switch</a>
+            <div class="util-text">[KX] <span id="topCustomerNumber">764399</span></div>
+            <div class="util-text" id="topCustomerName">CARL OWNBY &amp; COMPANY</div>
+            <div class="util-muted">Active PO:</div>
+          </div>
+          <div class="util-right">
+            <a class="util-chip accent" href="#" onclick="return false;">Flash Cart</a>
+            <div class="icon-btn" title="Help" aria-label="Help" onclick="alert('Mock UI — help disabled')">?</div>
+            <div class="icon-btn" title="Info" aria-label="Info" onclick="alert('Mock UI — info disabled')">i</div>
+            <a class="util-chip" href="#" onclick="return false;">Logout</a>
+            <a class="util-chip" href="#" onclick="return false;">Orders</a>
+            <a class="util-chip" href="#" onclick="return false;">My Cart</a>
+            <div class="icon-btn power" title="Power" aria-label="Power" onclick="alert('Mock UI — power disabled')">⏻</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-main">
+        <div class="topbar-row">
+          <div class="brand" aria-label="ProfitPoint brand">
+            <div class="logo-mark">
+              <img
+                class="brand-logo"
+                src="assets/house-hasson-profitpoint-logo.png"
+                alt="House-Hasson ProfitPoint Dealer Success System"
+              />
+            </div>
+            <div class="brand-divider" aria-hidden="true"></div>
+          </div>
+
+          <nav class="nav" aria-label="Primary">
+            <a href="#" onclick="return false;">Catalog ▼</a>
+            <a href="#" onclick="return false;">My Orders ▼</a>
+            <a href="#" onclick="return false;">My Account ▼</a>
+            <a href="#" onclick="return false;">Reports ▼</a>
+            <a href="#" onclick="return false;">Resources ▼</a>
+            <a href="#" onclick="return false;">Support ▼</a>
+          </nav>
+
+          <div class="search" aria-label="Search">
+            <input placeholder="Search" aria-label="Search" />
+            <button type="button" onclick="alert('Mock UI — search disabled')">Search</button>
+            <div class="filter-icon" title="Filters" aria-label="Filters" onclick="alert('Mock UI — filters disabled')">⟲</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div class="title-row">
+        <div>
+          <h1>Track My Delivery</h1>
+          <div class="subtitle">See the status of your current delivery in real time.</div>
+        </div>
+        <div class="privacy">
+          <div class="shield" aria-hidden="true">🛡</div>
+          <div>Only your delivery information is shown here.</div>
+        </div>
+      </div>
+
+      <div id="banner" class="banner" role="status" aria-live="polite">This service is temporarily unavailable.</div>
+
+      <section class="card identity" aria-label="Delivery identity">
+        <div>
+          <div class="k">Customer</div>
+          <div id="customerName" class="v">—</div>
+          <div id="customerCityState" class="muted small">—</div>
+        </div>
+        <div>
+          <div class="k">Customer #</div>
+          <div id="customerNumber" class="v">—</div>
+        </div>
+        <div>
+          <div class="k">Order #</div>
+          <div id="orderNumber" class="v">—</div>
+          <div class="muted small">Invoice: <span id="invoiceNumber">—</span></div>
+        </div>
+        <div>
+          <div class="k">PO #</div>
+          <div id="poNumber" class="v">—</div>
+        </div>
+        <div>
+          <div class="k">Run #</div>
+          <div id="runNumber" class="v">—</div>
+        </div>
+        <div>
+          <div class="k">Delivery Date</div>
+          <div id="deliveryDate" class="v">—</div>
+          <div class="muted small">Last updated: <span id="lastUpdated">—</span></div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Tracking panels">
+        <section class="card panel" aria-label="Current status">
+          <h2>Current status</h2>
+          <div class="status-line">
+            <div id="statusDot" class="dot" aria-hidden="true"></div>
+            <div id="currentStatusLabel" class="status-label">—</div>
+          </div>
+
+          <div class="k">Current city/area</div>
+          <div id="currentCityArea" class="status-value">—</div>
+          <div id="truckMovingStatus" class="muted small">—</div>
+
+          <div style="height: 12px"></div>
+
+          <div class="k">ETA window</div>
+          <div id="etaWindow" class="eta">—</div>
+          <div class="muted small">Estimated time until arrival: <span id="etaUntil">—</span></div>
+
+          <div style="height: 12px"></div>
+
+          <div class="row">
+            <div>
+              <div class="k">Driver</div>
+              <div id="driverName" class="v">—</div>
+            </div>
+            <div style="text-align: right">
+              <div class="k">POD</div>
+              <div id="podStatus" class="v">—</div>
+            </div>
+          </div>
+
+          <div style="height: 12px"></div>
+
+          <div class="row">
+            <div class="k">Delivery progress</div>
+            <div class="muted small"><b id="deliveryProgressPct">—</b></div>
+          </div>
+          <div class="progress"><div id="deliveryProgressBar"></div></div>
+
+          <div class="k">Milestones</div>
+          <ol id="milestones" class="timeline"></ol>
+
+          <div style="height: 10px"></div>
+          <div class="k">Exception</div>
+          <div id="exceptionMessage" class="muted small">None</div>
+
+          <div class="toggles" aria-label="Demo toggles">
+            <button class="btn primary" type="button" onclick="setMode('en_route')">En Route</button>
+            <button class="btn primary" type="button" onclick="setMode('delivered')">Delivered</button>
+            <button class="btn primary" type="button" onclick="setMode('exception')">Exception</button>
+            <button class="btn" type="button" onclick="setMode('gps_off')">GPS Unavailable</button>
+            <button class="btn danger" type="button" onclick="setMode('service_down')">Service Down</button>
+          </div>
+
+          <div class="muted small" style="margin-top: 10px">
+            Mock behavior: would refresh every <b id="pollingInterval">—</b> minutes (simple polling).
+          </div>
+        </section>
+
+        <section class="card map-wrap" aria-label="Map">
+          <div class="map" id="mapContainer">
+            <iframe id="mapFrame" title="Google Maps (destination)"></iframe>
+          </div>
+          <div class="map-actions">
+            <a id="btnRoute" class="btn primary" href="#" target="_blank" rel="noreferrer">View route in Google Maps</a>
+            <a id="btnTruck" class="btn" href="#" target="_blank" rel="noreferrer">View truck area</a>
+          </div>
+          <div class="muted small" style="padding: 0 12px 12px">
+            Map is embedded to the destination address. Full multi-stop route opens in Google Maps.
+          </div>
+        </section>
+
+        <section class="card panel" aria-label="Your stop and route progress">
+          <h2>Your delivery stop</h2>
+          <div class="stop-head">
+            <div>
+              <div class="pill">
+                <span>Stop</span>
+                <span id="customerStopSequence">—</span>
+              </div>
+              <div id="stopName" class="v" style="margin-top: 10px">—</div>
+              <div id="stopAddress" class="muted small">—</div>
+            </div>
+            <div style="text-align: right">
+              <div class="k">ETA</div>
+              <div id="stopEta" class="v" style="color: var(--accent)">—</div>
+            </div>
+          </div>
+
+          <div class="stop-card">
+            <div class="row">
+              <div class="k">Route progress</div>
+              <div class="muted small"><span id="routeProgressText">—</span></div>
+            </div>
+            <div class="progress"><div id="routeProgressBar"></div></div>
+            <div class="k">Stops before your delivery</div>
+            <div id="stopsBeforeText" class="muted small">—</div>
+
+            <div class="stops" id="stopsList"></div>
+          </div>
+        </section>
+      </section>
+
+      <footer aria-label="Support">
+        <section class="card support" aria-label="Delivery questions">
+          <div class="v">Questions about your delivery?</div>
+          <div class="muted">Our team is here to help.</div>
+        </section>
+        <section class="card support" aria-label="Contact information">
+          <div class="row">
+            <div>
+              <div class="k">Phone</div>
+              <div id="supportPhone" class="v">—</div>
+              <div id="supportHours" class="muted small">—</div>
+            </div>
+            <div style="text-align: right">
+              <div class="k">Email</div>
+              <div id="supportEmail" class="v">—</div>
+              <button class="btn primary" type="button" onclick="contactSupport()">Contact support</button>
+            </div>
+          </div>
+        </section>
+      </footer>
+
+      <div class="muted small" style="margin-top: 14px">
+        This is a mock site (static HTML). It demonstrates layout, privacy posture, and data requirements only.
+      </div>
+    </main>
+
+    <script>
+      // NOTE: Store locations below are real-world addresses used only as sample points for this mock.
+      // They are intended to represent independent hardware stores within ~200 miles of Knoxville, TN.
+      const mockState = {
+        company: {
+          name: "House-Hasson Hardware",
+          distributionCenters: [
+            { name: "Knoxville, TN", address: "3125 Water Plant Road, Knoxville, TN 37914" },
+            { name: "Prichard, WV", address: "122 Prichard Industrial Pkwy, Prichard, WV 25555" },
+            { name: "Ashley, IN", address: "205 HL Thompson Jr. Drive, Ashley, IN 46705" },
+            { name: "West Helena, AR", address: "589 N. Sebastian Street, West Helena, AR 72390" }
+          ]
+        },
+        polling: { intervalMinutes: 10 },
+        delivery: {
+          customer: {
+            customerName: "Carl Ownby & Company",
+            customerNumber: "764399",
+            storeName: "Carl Ownby & Company",
+            addressLine1: "152 W Main St",
+            city: "Sevierville",
+            state: "TN",
+            zip: "37862"
+          },
+          identifiers: {
+            orderNumber: "8320417",
+            invoiceNumber: "INV-104928",
+            poNumber: "PO-551921",
+            runNumber: "RT-0603-01",
+            deliveryDateLabel: "June 3, 2026",
+            lastUpdatedLabel: "10:20 AM ET"
+          },
+          status: {
+            currentStatusLabel: "En Route",
+            currentCityArea: "Near Oak Ridge, TN",
+            etaWindowLabel: "12:10 PM – 12:40 PM ET",
+            estimatedTimeUntilArrivalLabel: "~2h 10m",
+            truckMovingLabel: "Moving",
+            driverFirstName: "James",
+            proofOfDeliveryStatus: "Pending",
+            exceptionMessage: ""
+          },
+          progress: {
+            deliveryProgressPercent: 75,
+            routeCompletedStops: 4,
+            routeTotalStops: 6,
+            customerStopSequence: 5
+          },
+          milestones: [
+            { label: "Loaded at Warehouse", at: "6:15 AM ET" },
+            { label: "Departed Warehouse", at: "6:35 AM ET" },
+            { label: "En Route", at: "6:35 AM ET" },
+            { label: "Delivered (Signed BOL)", at: "Pending" }
+          ],
+          routeStops: [
+            {
+              seq: 1,
+              name: "Downtown Hardware Co.",
+              city: "Oak Ridge",
+              state: "TN",
+              statusLabel: "Departed 6:35 AM ET",
+              visibleName: false
+            },
+            {
+              seq: 2,
+              name: "Jenkins E W Hardware & Supply",
+              city: "Lenoir City",
+              state: "TN",
+              statusLabel: "Delivered 8:10 AM ET",
+              visibleName: false
+            },
+            {
+              seq: 3,
+              name: "Eagleton Hardware & Supply",
+              city: "Maryville",
+              state: "TN",
+              statusLabel: "Delivered 9:05 AM ET",
+              visibleName: false
+            },
+            {
+              seq: 4,
+              name: "J D's Bit & Supply Co",
+              city: "Crossville",
+              state: "TN",
+              statusLabel: "Delivered 10:05 AM ET",
+              visibleName: false
+            },
+            {
+              seq: 5,
+              name: "Carl Ownby & Company",
+              city: "Sevierville",
+              state: "TN",
+              statusLabel: "ETA 12:10–12:40 PM ET",
+              isCustomerStop: true,
+              visibleName: true
+            },
+            {
+              seq: 6,
+              name: "Oakes Home Supply",
+              city: "Morristown",
+              state: "TN",
+              statusLabel: "After your stop",
+              visibleName: false
+            }
+          ],
+          map: {
+            originWarehouseAddress: "3125 Water Plant Road, Knoxville, TN 37914",
+            destinationAddress: "152 W Main St, Sevierville, TN 37862",
+            waypoints: [
+              "298 S Illinois Ave, Oak Ridge, TN 37830",
+              "806 Kingston St, Lenoir City, TN 37771",
+              "2627 E Broadway Ave, Maryville, TN 37804",
+              "1279 Sawmill Rd, Crossville, TN 38555"
+            ],
+            approxTruckLat: 35.97,
+            approxTruckLng: -84.30
+          },
+          support: {
+            phone: "(800) 323-1811",
+            hours: "Mon – Fri 7:00 AM – 5:00 PM ET",
+            email: "customercare@househasson.com"
+          }
+        }
+      };
+
+      const ui = {
+        banner: document.getElementById("banner"),
+        customerName: document.getElementById("customerName"),
+        customerCityState: document.getElementById("customerCityState"),
+        customerNumber: document.getElementById("customerNumber"),
+        orderNumber: document.getElementById("orderNumber"),
+        invoiceNumber: document.getElementById("invoiceNumber"),
+        poNumber: document.getElementById("poNumber"),
+        runNumber: document.getElementById("runNumber"),
+        deliveryDate: document.getElementById("deliveryDate"),
+        lastUpdated: document.getElementById("lastUpdated"),
+        statusDot: document.getElementById("statusDot"),
+        currentStatusLabel: document.getElementById("currentStatusLabel"),
+        currentCityArea: document.getElementById("currentCityArea"),
+        truckMovingStatus: document.getElementById("truckMovingStatus"),
+        etaWindow: document.getElementById("etaWindow"),
+        etaUntil: document.getElementById("etaUntil"),
+        driverName: document.getElementById("driverName"),
+        podStatus: document.getElementById("podStatus"),
+        deliveryProgressPct: document.getElementById("deliveryProgressPct"),
+        deliveryProgressBar: document.getElementById("deliveryProgressBar"),
+        milestones: document.getElementById("milestones"),
+        exceptionMessage: document.getElementById("exceptionMessage"),
+        pollingInterval: document.getElementById("pollingInterval"),
+        mapFrame: document.getElementById("mapFrame"),
+        btnRoute: document.getElementById("btnRoute"),
+        btnTruck: document.getElementById("btnTruck"),
+        customerStopSequence: document.getElementById("customerStopSequence"),
+        stopName: document.getElementById("stopName"),
+        stopAddress: document.getElementById("stopAddress"),
+        stopEta: document.getElementById("stopEta"),
+        routeProgressText: document.getElementById("routeProgressText"),
+        routeProgressBar: document.getElementById("routeProgressBar"),
+        stopsBeforeText: document.getElementById("stopsBeforeText"),
+        stopsList: document.getElementById("stopsList"),
+        supportPhone: document.getElementById("supportPhone"),
+        supportHours: document.getElementById("supportHours"),
+        supportEmail: document.getElementById("supportEmail")
+      };
+
+      const modes = {
+        en_route: (state) => {
+          state.delivery.status.currentStatusLabel = "En Route";
+          state.delivery.status.truckMovingLabel = "Moving";
+          state.delivery.status.proofOfDeliveryStatus = "Pending";
+          state.delivery.status.exceptionMessage = "";
+          state.delivery.milestones[3].at = "Pending";
+          state.delivery.progress.deliveryProgressPercent = 75;
+          state.delivery.progress.routeCompletedStops = 4;
+          state.delivery.identifiers.lastUpdatedLabel = "10:20 AM ET";
+        },
+        delivered: (state) => {
+          state.delivery.status.currentStatusLabel = "Delivered";
+          state.delivery.status.truckMovingLabel = "Stopped";
+          state.delivery.status.proofOfDeliveryStatus = "Signed bill of lading";
+          state.delivery.status.exceptionMessage = "";
+          state.delivery.milestones[3].at = "1:05 PM ET";
+          state.delivery.progress.deliveryProgressPercent = 100;
+          state.delivery.progress.routeCompletedStops = state.delivery.progress.routeTotalStops;
+          state.delivery.identifiers.lastUpdatedLabel = "1:08 PM ET";
+        },
+        exception: (state) => {
+          state.delivery.status.currentStatusLabel = "Delayed";
+          state.delivery.status.truckMovingLabel = "Moving";
+          state.delivery.status.exceptionMessage = "Delay: traffic incident. ETA window may shift.";
+          state.delivery.identifiers.lastUpdatedLabel = "10:24 AM ET";
+        },
+        gps_off: (state) => {
+          state.delivery.status.currentCityArea = "Location unavailable";
+          state.delivery.status.truckMovingLabel = "Unknown (GPS unavailable)";
+          state.delivery.map.approxTruckLat = null;
+          state.delivery.map.approxTruckLng = null;
+          state.delivery.identifiers.lastUpdatedLabel = "10:20 AM ET";
+        },
+        service_down: (state) => {
+          // handled by UI flag
+          state.delivery.identifiers.lastUpdatedLabel = "—";
+        }
+      };
+
+      function encodeParam(value) {
+        return encodeURIComponent(value || "");
+      }
+
+      function buildDirectionsUrl(origin, waypoints, destination) {
+        const base = "https://www.google.com/maps/dir/?api=1";
+        const wp = (waypoints || []).filter(Boolean).join("|");
+        const params = [
+          `origin=${encodeParam(origin)}`,
+          `destination=${encodeParam(destination)}`,
+          wp ? `waypoints=${encodeParam(wp)}` : "",
+          "travelmode=driving"
+        ]
+          .filter(Boolean)
+          .join("&");
+        return `${base}&${params}`;
+      }
+
+      function buildEmbedUrl(query) {
+        // Public embed, no API key. Uses search.
+        const base = "https://www.google.com/maps";
+        return `${base}?q=${encodeParam(query)}&output=embed`;
+      }
+
+      function buildLatLngUrl(lat, lng) {
+        const base = "https://www.google.com/maps";
+        return `${base}?q=${encodeParam(`${lat},${lng}`)}`;
+      }
+
+      function stopDisplayName(stop) {
+        if (stop.visibleName) return stop.name;
+        return `Stop ${stop.seq} — ${stop.city}, ${stop.state}`;
+      }
+
+      function countStopsBeforeCustomer(stops, customerSeq) {
+        return stops.filter((s) => s.seq < customerSeq).length;
+      }
+
+      function setDotColor(statusLabel) {
+        const s = (statusLabel || "").toLowerCase();
+        if (s.includes("deliver")) return "var(--ok)";
+        if (s.includes("delay") || s.includes("exception")) return "var(--warn)";
+        return "var(--ok)";
+      }
+
+      function render(state, opts) {
+        const isServiceDown = Boolean(opts && opts.serviceDown);
+        ui.banner.style.display = isServiceDown ? "block" : "none";
+
+        const d = state.delivery;
+        ui.pollingInterval.textContent = String(state.polling.intervalMinutes);
+
+        ui.customerName.textContent = d.customer.customerName;
+        ui.customerCityState.textContent = `${d.customer.city}, ${d.customer.state}`;
+        ui.customerNumber.textContent = d.customer.customerNumber;
+        ui.orderNumber.textContent = d.identifiers.orderNumber;
+        ui.invoiceNumber.textContent = d.identifiers.invoiceNumber;
+        ui.poNumber.textContent = d.identifiers.poNumber;
+        ui.runNumber.textContent = d.identifiers.runNumber;
+        ui.deliveryDate.textContent = d.identifiers.deliveryDateLabel;
+        ui.lastUpdated.textContent = isServiceDown ? "—" : d.identifiers.lastUpdatedLabel;
+
+        ui.currentStatusLabel.textContent = isServiceDown ? "Unavailable" : d.status.currentStatusLabel;
+        ui.statusDot.style.background = isServiceDown ? "var(--bad)" : setDotColor(d.status.currentStatusLabel);
+
+        ui.currentCityArea.textContent = isServiceDown ? "—" : d.status.currentCityArea;
+        ui.truckMovingStatus.textContent = isServiceDown ? "—" : `Truck: ${d.status.truckMovingLabel}`;
+        ui.etaWindow.textContent = isServiceDown ? "—" : d.status.etaWindowLabel;
+        ui.etaUntil.textContent = isServiceDown ? "—" : d.status.estimatedTimeUntilArrivalLabel;
+        ui.driverName.textContent = isServiceDown ? "—" : d.status.driverFirstName;
+        ui.podStatus.textContent = isServiceDown ? "—" : d.status.proofOfDeliveryStatus;
+
+        const pct = isServiceDown ? 0 : d.progress.deliveryProgressPercent;
+        ui.deliveryProgressPct.textContent = `${pct}%`;
+        ui.deliveryProgressBar.style.width = `${pct}%`;
+
+        ui.exceptionMessage.textContent = isServiceDown ? "—" : d.status.exceptionMessage || "None";
+
+        ui.milestones.innerHTML = "";
+        d.milestones.forEach((m) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<b>${m.label}</b><span class="muted small">${m.at}</span>`;
+          ui.milestones.appendChild(li);
+        });
+
+        // Right panel: customer stop
+        ui.customerStopSequence.textContent = String(d.progress.customerStopSequence);
+        ui.stopName.textContent = d.customer.storeName;
+        ui.stopAddress.textContent = `${d.customer.addressLine1}, ${d.customer.city}, ${d.customer.state} ${d.customer.zip}`;
+        ui.stopEta.textContent = isServiceDown ? "—" : d.status.etaWindowLabel;
+
+        const routeText = `${isServiceDown ? "—" : d.progress.routeCompletedStops} of ${d.progress.routeTotalStops} stops`;
+        ui.routeProgressText.textContent = routeText;
+        const routePct = isServiceDown ? 0 : Math.round((d.progress.routeCompletedStops / d.progress.routeTotalStops) * 100);
+        ui.routeProgressBar.style.width = `${routePct}%`;
+
+        const beforeCount = countStopsBeforeCustomer(d.routeStops, d.progress.customerStopSequence);
+        ui.stopsBeforeText.textContent = isServiceDown
+          ? "—"
+          : `${beforeCount} stop(s) before your delivery (other stop details are protected).`;
+
+        // Stops list
+        ui.stopsList.innerHTML = "";
+        d.routeStops.forEach((stop) => {
+          const wrap = document.createElement("div");
+          wrap.className = "stop-item";
+          const isYou = Boolean(stop.isCustomerStop);
+          wrap.innerHTML = `
+            <div class="num ${isYou ? "you" : ""}">${stop.seq}</div>
+            <div>
+              <div class="v">${stopDisplayName(stop)}${isYou ? '<span class="you-badge">YOU</span>' : ""}</div>
+              <div class="muted small">${stop.statusLabel}</div>
+            </div>
+            <div class="muted small">${isYou ? "" : "✓"}</div>
+          `;
+          ui.stopsList.appendChild(wrap);
+        });
+
+        // Support
+        ui.supportPhone.textContent = d.support.phone;
+        ui.supportHours.textContent = d.support.hours;
+        ui.supportEmail.textContent = d.support.email;
+
+        // Top utility bar mock fields
+        const topCustomerNumber = document.getElementById("topCustomerNumber");
+        const topCustomerName = document.getElementById("topCustomerName");
+        if (topCustomerNumber) topCustomerNumber.textContent = d.customer.customerNumber;
+        if (topCustomerName) topCustomerName.textContent = String(d.customer.customerName || "").toUpperCase();
+
+        // Maps
+        const embedQuery = d.map.destinationAddress;
+        ui.mapFrame.src = buildEmbedUrl(embedQuery);
+
+        ui.btnRoute.href = buildDirectionsUrl(d.map.originWarehouseAddress, d.map.waypoints, d.map.destinationAddress);
+
+        if (!isServiceDown && d.map.approxTruckLat != null && d.map.approxTruckLng != null) {
+          ui.btnTruck.href = buildLatLngUrl(d.map.approxTruckLat, d.map.approxTruckLng);
+          ui.btnTruck.style.pointerEvents = "auto";
+          ui.btnTruck.style.opacity = "1";
+        } else {
+          ui.btnTruck.href = "#";
+          ui.btnTruck.style.pointerEvents = "none";
+          ui.btnTruck.style.opacity = "0.45";
+        }
+      }
+
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      let state = clone(mockState);
+      let serviceDown = false;
+
+      window.setMode = function setMode(modeKey) {
+        state = clone(mockState);
+        serviceDown = modeKey === "service_down";
+        const fn = modes[modeKey];
+        if (fn) fn(state);
+        render(state, { serviceDown });
+      };
+
+      window.contactSupport = function contactSupport() {
+        const email = state.delivery.support.email;
+        const subject = encodeURIComponent(`Delivery question: Run ${state.delivery.identifiers.runNumber} / Order ${state.delivery.identifiers.orderNumber}`);
+        const body = encodeURIComponent(
+          `Hello House-Hasson Shipping/Customer Service,%0D%0A%0D%0AI have a question about my delivery.%0D%0A%0D%0A` +
+            `Customer: ${state.delivery.customer.customerName} (${state.delivery.customer.customerNumber})%0D%0A` +
+            `Order: ${state.delivery.identifiers.orderNumber}%0D%0A` +
+            `Run: ${state.delivery.identifiers.runNumber}%0D%0A` +
+            `Status: ${state.delivery.status.currentStatusLabel}%0D%0A` +
+            `ETA: ${state.delivery.status.etaWindowLabel}%0D%0A%0D%0AThank you.`
+        );
+        window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+      };
+
+      // Initial render
+      render(state, { serviceDown });
+    </script>
+  </body>
+</html>
