@@ -418,6 +418,58 @@
         color: #7f1d1d;
       }
 
+      .demo-tooltip {
+        position: relative;
+      }
+
+      .demo-tooltip::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 10px);
+        z-index: 20;
+        width: max-content;
+        max-width: min(260px, 70vw);
+        padding: 8px 10px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        border-radius: 8px;
+        background: #0f172a;
+        color: #fff;
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.35;
+        opacity: 0;
+        pointer-events: none;
+        text-align: center;
+        transform: translate(-50%, 4px);
+        transition: opacity 120ms ease, transform 120ms ease;
+        white-space: normal;
+      }
+
+      .demo-tooltip::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 4px);
+        z-index: 21;
+        border: 6px solid transparent;
+        border-top-color: #0f172a;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 4px);
+        transition: opacity 120ms ease, transform 120ms ease;
+      }
+
+      .demo-tooltip:hover::after,
+      .demo-tooltip:hover::before,
+      .demo-tooltip:focus-visible::after,
+      .demo-tooltip:focus-visible::before {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        transition-delay: 1s;
+      }
+
       .pill {
         display: inline-flex;
         align-items: center;
@@ -677,11 +729,51 @@
           <div id="exceptionMessage" class="muted small">None</div>
 
           <div class="toggles" aria-label="Demo toggles">
-            <button class="btn primary" type="button" onclick="setMode('en_route')">En Route</button>
-            <button class="btn primary" type="button" onclick="setMode('delivered')">Delivered</button>
-            <button class="btn primary" type="button" onclick="setMode('exception')">Exception</button>
-            <button class="btn" type="button" onclick="setMode('gps_off')">GPS Unavailable</button>
-            <button class="btn danger" type="button" onclick="setMode('service_down')">Service Down</button>
+            <button
+              class="btn primary demo-tooltip"
+              type="button"
+              data-tooltip="Shows a normal active delivery with the truck moving and ETA still pending."
+              aria-label="En Route: shows a normal active delivery with the truck moving and ETA still pending."
+              onclick="setMode('en_route')"
+            >
+              En Route
+            </button>
+            <button
+              class="btn primary demo-tooltip"
+              type="button"
+              data-tooltip="Marks the order delivered, fills in proof of delivery, and completes progress."
+              aria-label="Delivered: marks the order delivered, fills in proof of delivery, and completes progress."
+              onclick="setMode('delivered')"
+            >
+              Delivered
+            </button>
+            <button
+              class="btn primary demo-tooltip"
+              type="button"
+              data-tooltip="Shows a delivery delay message so reviewers can see the exception state."
+              aria-label="Exception: shows a delivery delay message so reviewers can see the exception state."
+              onclick="setMode('exception')"
+            >
+              Exception
+            </button>
+            <button
+              class="btn demo-tooltip"
+              type="button"
+              data-tooltip="Hides the truck location and shows how the page behaves when GPS is unavailable."
+              aria-label="GPS Unavailable: hides the truck location and shows how the page behaves when GPS is unavailable."
+              onclick="setMode('gps_off')"
+            >
+              GPS Unavailable
+            </button>
+            <button
+              class="btn danger demo-tooltip"
+              type="button"
+              data-tooltip="Simulates the tracking service being down and displays the unavailable state."
+              aria-label="Service Down: simulates the tracking service being down and displays the unavailable state."
+              onclick="setMode('service_down')"
+            >
+              Service Down
+            </button>
           </div>
 
           <div class="muted small" style="margin-top: 10px">
